@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Aila Mae P. Delgado</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: #161822;
+      background-image: url("D.jpeg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(18, 22, 34, 0.22) 0%,
+        rgba(18, 22, 34, 0.48) 100%
+      );
+      z-index: 0;
+    }
+
+    /* Gift box screen bago mabuksan ang card */
+    .gift-screen {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      color: #fff;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .gift-screen.hidden {
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .gift-prompt {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+    }
+
+    .gift-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 16px;
+      outline: none;
+      transition: transform 0.25s ease;
+    }
+
+    .gift-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .gift-btn:active {
+      transform: scale(0.96);
+    }
+
+    .gift-box {
+      position: relative;
+      width: 148px;
+      height: 126px;
+      margin: 0 auto;
+      animation: floatBox 2.2s ease-in-out infinite;
+    }
+
+    .gift-lid {
+      position: relative;
+      width: 164px;
+      height: 36px;
+      left: -8px;
+      background: linear-gradient(135deg, #ff7eb3, #e6397a);
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #fff0a8, #ffd166);
+    }
+
+    .bow {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 28px;
+    }
+
+    .bow::before,
+    .bow::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      width: 34px;
+      height: 24px;
+      border: 6px solid #ffd166;
+      border-radius: 50% 50% 10% 50%;
+    }
+
+    .bow::before {
+      left: 0;
+      transform: rotate(-16deg);
+    }
+
+    .bow::after {
+      right: 0;
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(16deg);
+    }
+
+    .gift-body {
+      position: relative;
+      width: 148px;
+      height: 94px;
+      background: linear-gradient(160deg, #ff5c9d, #c91d63);
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    .gift-body::before {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #ffd166, #f4a261);
+    }
+
+    .gift-box.opening .gift-lid {
+      transform: translateY(-70px) rotate(-18deg);
+      opacity: 0;
+    }
+
+    @keyframes floatBox {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* Simple, borderless container para kitang-kita pa rin ang background */
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      width: 100%;
+      padding: 12px 4px;
+      color: #fff;
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .card.show {
+      display: block;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      line-height: 1.25;
+      margin-bottom: 6px;
+      color: #ffe6f0;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .message {
+      font-size: 1.02rem;
+      line-height: 1.82;
+      color: #ffffff;
+      text-align: left;
+      white-space: pre-line;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <section class="gift-screen" id="giftScreen" aria-label="Gift box">
+    <p class="gift-prompt">Happy Birthday Aial</p>
+    <button class="gift-btn" id="openGiftBtn" type="button" aria-label="Buksan ang regalo">
+      <div class="gift-box" id="giftBox">
+        <div class="gift-lid">
+          <div class="bow"></div>
+        </div>
+        <div class="gift-body"></div>
+      </div>
+    </button>
+  </section>
+
+  <main class="card" id="birthdayCard">
+    <h1>Happy Birthday Byy 💖💖💖</h1>
+    <div class="name">AILA MAE P. DELGADO</div>
+
+    <p class="message">Bago matapos ang araw na ito, gusto ko lang batiin ang isang babaeng tinanggap ako at ikaw yun. Happy Birthday Byy💖💖💖 (AILA MAE P. DELGADO)🎂🎁, sorry dahil hindi kita mabigyan ng mga bagay na gusto mo tulad ng mga make-up mo(kahit hindi mo naman hinihingi o pinapabili sakin) sa ngayon po ito lang ang kaya kong maibigay sayo simpleng mga sulat at pag kain natin sa labas tulad ng McDo tsaka Jabee. Pasenya po talaga pero babawi ako sayo pag nag kaluwag luwag ako. Mag iingat ka po palagi lalo na sa pag pasok mo po sa trabaho po, tsaka yung pag-aaral mo po ay matatapos mo rin yan. Alam naman natin yung nangyare at alam kong hindi mo deserve yun kasi ginawa mo naman lahat ng best mo, kitang kita ko yun na kung minsan nga po ay nag papasama kapa sakin mag review tuwing may darating kang exam. Kahit ano pong mangyare ay nandito ako para sumuporta at tumulong sayo. Huwag ka pong mag papalipas ng pagkain mo lalo na po at nainom ka ng gamot. Ayun lang naman po, GOODLUCK sa journey mo na ito alam ko pong kaya mo itong lagpasan at tulad ng sabi ko ay nandito ako para suportahan ka at tumulong sa oras na kailangan mo po. LOVE YOU BYY😘😘💖💖.</p>
+  </main>
+
+  <script>
+    const openGiftBtn = document.getElementById("openGiftBtn");
+    const giftBox = document.getElementById("giftBox");
+    const giftScreen = document.getElementById("giftScreen");
+    const birthdayCard = document.getElementById("birthdayCard");
+
+    // Fallback kung sakaling iba ang case ng file sa server (hal. d.jpeg o D.jpg)
+    const candidates = ["D.jpeg", "d.jpeg", "D.jpg", "d.jpg"];
+    let idx = 0;
+    const tester = new Image();
+    tester.onload = () => {
+      document.body.style.backgroundImage = `url("${candidates[idx]}")`;
+    };
+    tester.onerror = () => {
+      idx += 1;
+      if (idx < candidates.length) {
+        tester.src = candidates[idx];
+      }
+    };
+    tester.src = candidates[0];
+
+    openGiftBtn.addEventListener("click", () => {
+      giftBox.classList.add("opening");
+
+      setTimeout(() => {
+        giftScreen.classList.add("hidden");
+        birthdayCard.classList.add("show");
+        requestAnimationFrame(() => {
+          birthdayCard.classList.add("visible");
+        });
+      }, 420);
+    });
+  </script>
+</body>
+</html>
